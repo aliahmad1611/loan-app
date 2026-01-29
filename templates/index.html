@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Loan Prediction</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 0px 10px #ccc; }
+        h1 { text-align: center; color: #333; }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        select, input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; font-size: 16px; margin-top: 20px; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #218838; }
+        .result { margin-top: 20px; padding: 15px; text-align: center; font-size: 1.2em; font-weight: bold; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏦 Loan Eligibility Check</h1>
+    
+    <form action="/predict" method="post">
+        
+        <label>Gender</label>
+        <select name="Gender">
+            <option value="Male" {% if gender == 'Male' %} selected {% endif %}>Male</option>
+            <option value="Female" {% if gender == 'Female' %} selected {% endif %}>Female</option>
+        </select>
+
+        <label>Married</label>
+        <select name="Married">
+            <option value="Yes" {% if married == 'Yes' %} selected {% endif %}>Yes</option>
+            <option value="No" {% if married == 'No' %} selected {% endif %}>No</option>
+        </select>
+
+        <label>Dependents</label>
+        <select name="Dependents">
+            <option value="0" {% if dependents == '0' %} selected {% endif %}>0</option>
+            <option value="1" {% if dependents == '1' %} selected {% endif %}>1</option>
+            <option value="2" {% if dependents == '2' %} selected {% endif %}>2</option>
+            <option value="3+" {% if dependents == '3+' %} selected {% endif %}>3+</option>
+        </select>
+
+        <label>Education</label>
+        <select name="Education">
+            <option value="Graduate" {% if education == 'Graduate' %} selected {% endif %}>Graduate</option>
+            <option value="Not Graduate" {% if education == 'Not Graduate' %} selected {% endif %}>Not Graduate</option>
+        </select>
+
+        <label>Self Employed</label>
+        <select name="Self_Employed">
+            <option value="No" {% if self_employed == 'No' %} selected {% endif %}>No</option>
+            <option value="Yes" {% if self_employed == 'Yes' %} selected {% endif %}>Yes</option>
+        </select>
+
+        <label>Applicant Income ($)</label>
+        <input type="number" name="ApplicantIncome" value="{{ applicant_income if applicant_income else 5000 }}" required>
+
+        <label>Co-Applicant Income ($)</label>
+        <input type="number" name="CoapplicantIncome" value="{{ co_applicant_income if co_applicant_income else 0 }}" required>
+
+        <label>Loan Amount ($)</label>
+        <input type="number" name="LoanAmount" value="{{ loan_amount if loan_amount else 100 }}" required>
+
+        <label>Loan Term (Days)</label>
+        <input type="number" name="Loan_Amount_Term" value="{{ loan_term if loan_term else 360 }}" required>
+
+        <label>Credit History</label>
+        <select name="Credit_History">
+            <option value="1.0" {% if credit_history == '1.0' %} selected {% endif %}>Good (1.0)</option>
+            <option value="0.0" {% if credit_history == '0.0' %} selected {% endif %}>Bad (0.0)</option>
+        </select>
+
+        <label>Property Area</label>
+        <select name="Property_Area">
+            <option value="Urban" {% if property_area == 'Urban' %} selected {% endif %}>Urban</option>
+            <option value="Semiurban" {% if property_area == 'Semiurban' %} selected {% endif %}>Semiurban</option>
+            <option value="Rural" {% if property_area == 'Rural' %} selected {% endif %}>Rural</option>
+        </select>
+
+        <button type="submit">Check Eligibility</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result" style="color: '{{ result_color }}'; border: 2px solid '{{ result_color }}';">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
